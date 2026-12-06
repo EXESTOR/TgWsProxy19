@@ -29,7 +29,7 @@ android {
         minSdk = 24
         targetSdk = 34
         versionCode = 6
-        versionName = "1.5"
+        versionName = "1.4"
 
         ndk {
             abiFilters += targetAbis
