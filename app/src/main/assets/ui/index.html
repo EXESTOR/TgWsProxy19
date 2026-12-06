@@ -13,10 +13,10 @@
   --dim:#6c7a96;
   --line:rgba(255,255,255,.10);
   --card:rgba(11,15,24,.74);
-  --violet:#8b5cf6;
-  --cyan:#8b5cf6;
-  --mint:#a78bfa;
-  --rose:#8b5cf6;
+  --violet:#3b82f6;
+  --cyan:#3b82f6;
+  --mint:#60a5fa;
+  --rose:#3b82f6;
   --safe-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -26,50 +26,26 @@ body{background:var(--bg);color:var(--text);overflow:hidden;
   -webkit-font-smoothing:antialiased}
 
 /* фон: видимая сетка + мягкие свечения */
-.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
-  radial-gradient(70% 45% at 50% -8%, rgba(139,92,246,.30) 0%, rgba(139,92,246,0) 60%),
-  radial-gradient(55% 40% at 100% 10%, rgba(196,181,253,.10) 0%, rgba(139,92,246,0) 62%),
-  radial-gradient(60% 45% at 0% 100%, rgba(139,92,246,.12) 0%, rgba(139,92,246,0) 60%),
-  #05080f}
-.bg::before{content:"";position:absolute;inset:-50%;z-index:0;
-  background-image:
-    linear-gradient(to right,rgba(255,255,255,.055) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,.055) 1px,transparent 1px);
-  background-size:40px 40px;
-  animation:gridMove 40s linear infinite;
-  -webkit-mask-image:radial-gradient(75% 60% at 50% 40%,#000 10%,rgba(0,0,0,.45) 65%,transparent 95%);
-  mask-image:radial-gradient(75% 60% at 50% 40%,#000 10%,rgba(0,0,0,.45) 65%,transparent 95%);
-  opacity:.85}
-@keyframes gridMove{0%{transform:translate(0,0)}50%{transform:translate(20px,20px)}100%{transform:translate(0,0)}}
-.glow{position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen;will-change:transform}
-.g1{width:70vw;height:70vw;left:-26vw;top:-22vh;opacity:.35;background:radial-gradient(circle,#8b5cf6 0%,rgba(139,92,246,0) 70%);animation:drift1 26s ease-in-out infinite}
-.g2{width:60vw;height:60vw;right:-22vw;top:0;opacity:.28;background:radial-gradient(circle,#8b5cf6 0%,rgba(139,92,246,0) 70%);animation:drift2 30s ease-in-out infinite}
-@keyframes drift1{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(6vw,4vh,0)}}
-@keyframes drift2{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-5vw,6vh,0)}}
-
-@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.grad-star{background:linear-gradient(100deg,#fde047 0%,#facc15 16%,#c3c9d6 40%,#fb923c 58%,#f97316 74%,#c3c9d6 88%,#fde047 100%);
-  background-size:160% 100%;-webkit-background-clip:text;background-clip:text;
-  color:transparent;-webkit-text-fill-color:transparent;
-  animation:gradientMove 6s linear infinite;font-weight:800;letter-spacing:.01em}
-.star-icon{flex:0 0 auto;width:19px;height:19px}
-.grad-text{background:linear-gradient(90deg,#f9a8d4,#f472b6,#ef4444,#f472b6,#f9a8d4);
-  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;
-  color:transparent;-webkit-text-fill-color:transparent;
-  animation:gradientMove 4.2s linear infinite;font-weight:800;letter-spacing:.01em}
-
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(95% 65% at 50% -12%, #123a6b 0%, rgba(18,58,107,0) 62%),
+  radial-gradient(70% 52% at 92% 6%, #0e2a52 0%, rgba(14,42,82,0) 60%),
+  radial-gradient(80% 55% at 2% 104%, #0a1f3d 0%, rgba(10,31,61,0) 60%),
+  #060a12;
+  background-repeat:no-repeat}
+.bg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 40% at 50% 110%, rgba(59,130,246,.10), rgba(59,130,246,0) 70%)}
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
 .app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
 
 header{display:flex;align-items:center;gap:12px;padding:18px 18px 6px}
 .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(145deg,rgba(139,92,246,.9),rgba(168,176,189,.55),rgba(139,92,246,.9));
+  background:linear-gradient(145deg,rgba(59,130,246,.9),rgba(168,176,189,.55),rgba(59,130,246,.9));
   background-size:220% 220%;animation:gradientMove 9s ease-in-out infinite;
   border:1px solid rgba(255,255,255,.22);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 22px -10px rgba(139,92,246,.9)}
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 22px -10px rgba(59,130,246,.9)}
 .logo svg{width:20px;height:20px;fill:#fff;display:block}
 h1{font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
-h1 span{background:linear-gradient(90deg,#c4b5fd,#e6e9ef);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{background:linear-gradient(90deg,#93c5fd,#e6e9ef);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{font-size:10.5px;color:var(--dim);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
 
 main{flex:1;overflow-y:auto;padding:6px 16px 24px;scrollbar-width:none}
@@ -96,7 +72,7 @@ main::-webkit-scrollbar{display:none}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 40px -24px rgba(0,0,0,.9)}
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .badge{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(145deg,rgba(139,92,246,.85),rgba(168,176,189,.45),rgba(139,92,246,.85));
+  background:linear-gradient(145deg,rgba(59,130,246,.85),rgba(168,176,189,.45),rgba(59,130,246,.85));
   background-size:220% 220%;animation:gradientMove 7s ease-in-out infinite;
   border:1px solid rgba(255,255,255,.2);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
@@ -125,16 +101,16 @@ main::-webkit-scrollbar{display:none}
 @keyframes orbSheen{0%,58%{transform:translateX(-75%)}88%,100%{transform:translateX(75%)}}
 .orb svg{width:48px;height:48px;fill:#c3c9d6;display:block;position:relative;z-index:1;
   transition:fill .4s,filter .4s}
-.orb.on{border-color:rgba(196,181,253,.42);
+.orb.on{border-color:rgba(147,197,253,.42);
   background:
-    linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 46%,rgba(139,92,246,.10) 100%),
-    rgba(139,92,246,.06);
+    linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 46%,rgba(59,130,246,.10) 100%),
+    rgba(59,130,246,.06);
   box-shadow:
     inset 0 2px 3px rgba(255,255,255,.35),
-    inset 0 0 46px rgba(139,92,246,.25),
-    0 0 30px -8px rgba(139,92,246,.55),
+    inset 0 0 46px rgba(59,130,246,.25),
+    0 0 30px -8px rgba(59,130,246,.55),
     0 18px 36px -20px rgba(0,0,0,.95)}
-.orb.on svg{fill:#fff;filter:drop-shadow(0 0 12px rgba(196,181,253,.85))}
+.orb.on svg{fill:#fff;filter:drop-shadow(0 0 12px rgba(147,197,253,.85))}
 
 .hero h2{font-size:21px;font-weight:800;letter-spacing:-.3px}
 .hero .sub{margin-top:5px;font-size:12.5px;color:var(--muted);font-weight:500}
@@ -158,27 +134,27 @@ main::-webkit-scrollbar{display:none}
   -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
   opacity:.5;transition:opacity .4s}
 .bigbtn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72%;z-index:0;pointer-events:none;
-  background:linear-gradient(0deg,rgba(139,92,246,.55),rgba(139,92,246,.12) 45%,transparent 78%);
+  background:linear-gradient(0deg,rgba(59,130,246,.55),rgba(59,130,246,.12) 45%,transparent 78%);
   opacity:0;transition:opacity .45s;
   -webkit-mask-image:linear-gradient(0deg,#000,transparent 72%);mask-image:linear-gradient(0deg,#000,transparent 72%)}
 .bigbtn.on::after{opacity:0;display:none}
-.bigbtn.on{border-color:rgba(196,181,253,.38);background:#0a0f1a;
+.bigbtn.on{border-color:rgba(147,197,253,.38);background:#0a0f1a;
   box-shadow:
     inset 0 1px 1px rgba(255,255,255,.26),
-    inset 0 2px 2px rgba(139,92,246,.10),
+    inset 0 2px 2px rgba(59,130,246,.10),
     inset 0 -10px 22px rgba(0,0,0,.5),
-    0 0 18px -6px rgba(139,92,246,.45),
+    0 0 18px -6px rgba(59,130,246,.45),
     0 20px 38px -18px rgba(0,0,0,.95)}
-.bigbtn.on::before{opacity:.75;background:linear-gradient(180deg,rgba(196,181,253,.5),rgba(255,255,255,.03) 45%,rgba(139,92,246,.22))}
+.bigbtn.on::before{opacity:.75;background:linear-gradient(180deg,rgba(147,197,253,.5),rgba(255,255,255,.03) 45%,rgba(59,130,246,.22))}
 .bigbtn:active{transform:scale(.987)}
 .bb-icon{position:relative;z-index:2;width:22px;height:22px;fill:#c3c9d6;flex:0 0 auto;
   filter:drop-shadow(0 0 2px rgba(255,255,255,.35));animation:flicker 2.6s linear infinite}
 @keyframes flicker{50%{opacity:.45}}
-.bigbtn.on .bb-icon{fill:#c4b5fd;filter:drop-shadow(0 0 5px rgba(196,181,253,.6));animation:none}
+.bigbtn.on .bb-icon{fill:#93c5fd;filter:drop-shadow(0 0 5px rgba(147,197,253,.6));animation:none}
 .bigbtn .label{position:relative;z-index:2;display:flex;align-items:center;
   font-size:17px;font-weight:600;letter-spacing:.01em;color:#e9edf5}
 .bigbtn .label span{display:inline-block;will-change:transform,opacity,filter}
-.bigbtn.on .label{color:#f2edff;text-shadow:0 0 16px rgba(139,92,246,.35)}
+.bigbtn.on .label{color:#f2edff;text-shadow:0 0 16px rgba(59,130,246,.35)}
 @keyframes letterIn{0%{opacity:0;transform:translateY(10px) scale(.86);filter:blur(6px)}
   100%{opacity:1;transform:none;filter:blur(0)}}
 .confetti{position:absolute;width:7px;height:7px;border-radius:2px;z-index:5;pointer-events:none;
@@ -220,7 +196,7 @@ main::-webkit-scrollbar{display:none}
 .input{width:100%;height:46px;border:1px solid var(--line);border-radius:13px;
   background:rgba(255,255,255,.045);padding:0 13px;font-size:14px;color:#fff;font-weight:600;outline:none;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,background .2s}
-.input:focus{border-color:rgba(139,92,246,.55);background:rgba(255,255,255,.07)}
+.input:focus{border-color:rgba(59,130,246,.55);background:rgba(255,255,255,.07)}
 .input.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 .row{display:flex;gap:8px;align-items:center}
 .row .input{flex:1;min-width:0}
@@ -241,7 +217,7 @@ main::-webkit-scrollbar{display:none}
   position:relative;cursor:pointer;transition:background .22s;flex:0 0 auto}
 .switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
   background:linear-gradient(180deg,#fff,#c3c9d6);box-shadow:0 3px 8px rgba(0,0,0,.5);transition:transform .24s cubic-bezier(.2,.9,.3,1.2)}
-.switch.on{background:linear-gradient(135deg,#6d28d9,#8b5cf6);border-color:transparent;box-shadow:0 0 18px rgba(139,92,246,.35)}
+.switch.on{background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-color:transparent;box-shadow:0 0 18px rgba(59,130,246,.35)}
 .switch.on i{transform:translateX(22px)}
 
 /* логи */
@@ -250,16 +226,16 @@ main::-webkit-scrollbar{display:none}
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.6;color:#d6cfff;
   white-space:pre-wrap;word-break:break-word;scrollbar-width:none}
 .logs::-webkit-scrollbar{display:none}
-.logs .e{color:#c4b5fd}.logs .w{color:#b9c2d4}.logs .i{color:#d6cfff}
+.logs .e{color:#93c5fd}.logs .w{color:#b9c2d4}.logs .i{color:#d6cfff}
 
 /* инфо */
 .about{font-size:13.5px;line-height:1.65;color:#a8b0bd}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .tile{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:13px;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  }
 .tile .k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .tile .v{font-size:12.5px;font-weight:700;color:#eef1f7;margin-top:5px}
-.notice{margin-top:14px;background:rgba(139,92,246,.10);border:1px solid rgba(139,92,246,.25);border-radius:13px;padding:13px 14px}
+.notice{margin-top:14px;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.25);border-radius:13px;padding:13px 14px}
 .notice h3{font-size:12.5px;color:#eef1f7;margin-bottom:6px}
 .notice li{list-style:none;position:relative;padding-left:18px;font-size:12.5px;line-height:1.55;color:#a8b0bd;margin-top:5px}
 .notice li::before{content:'→';position:absolute;left:0;color:#8b9bb8;font-weight:700}
@@ -274,17 +250,17 @@ main::-webkit-scrollbar{display:none}
 .dock.open{transform:translateY(-50%) translateX(0)}
 .dock-bg{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:rgba(9,13,21,.55);
-  -webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
   border:1px solid rgba(255,255,255,.10);border-left:0;
   opacity:0;transition:opacity .32s ease .1s}
 .dock.open .dock-bg{opacity:1}
 .handle{position:absolute;right:0;top:0;bottom:0;width:26px;z-index:2;display:grid;place-items:center;
   touch-action:none;cursor:grab}
 .handle span{width:4px;height:44px;border-radius:2px;
-  background:linear-gradient(180deg,rgba(196,181,253,.9),rgba(139,92,246,.95));
-  box-shadow:0 0 14px rgba(139,92,246,.75);animation:handlePulse 2.6s ease-in-out infinite;
+  background:linear-gradient(180deg,rgba(147,197,253,.9),rgba(59,130,246,.95));
+  box-shadow:0 0 14px rgba(59,130,246,.75);animation:handlePulse 2.6s ease-in-out infinite;
   transition:height .3s,background .3s}
-@keyframes handlePulse{0%,100%{opacity:.75;box-shadow:0 0 10px rgba(139,92,246,.45)}50%{opacity:1;box-shadow:0 0 18px rgba(139,92,246,.9)}}
+@keyframes handlePulse{0%,100%{opacity:.75;box-shadow:0 0 10px rgba(59,130,246,.45)}50%{opacity:1;box-shadow:0 0 18px rgba(59,130,246,.9)}}
 .dock.open .handle span{height:36px;opacity:.7;animation:none}
 .dock-items{display:flex;flex-direction:column;gap:6px;width:56px;position:relative;z-index:1}
 .dock-items button{width:100%;cursor:pointer;padding:9px 2px;border-radius:14px;
@@ -294,8 +270,8 @@ main::-webkit-scrollbar{display:none}
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   transition:color .2s,background .2s,border-color .2s}
 .dock-items svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dock-items button.active{color:#fff;background:rgba(139,92,246,.18);
-  border-color:rgba(196,181,253,.32)}
+.dock-items button.active{color:#fff;background:rgba(59,130,246,.18);
+  border-color:rgba(147,197,253,.32)}
 
 .seg-note{margin-top:9px;font-size:11px;line-height:1.45;color:var(--dim)}
 .percent-row{margin-top:14px;display:none}
@@ -304,7 +280,7 @@ main::-webkit-scrollbar{display:none}
   font-size:12.5px;color:#a8b0bd}
 .percent-head b{color:#fff;font-size:13px}
 input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;
-  background:linear-gradient(90deg,#6d28d9,#8b5cf6 55%,#c4b5fd);outline:none}
+  background:linear-gradient(90deg,#1d4ed8,#3b82f6 55%,#93c5fd);outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
   background:linear-gradient(180deg,#fff,#cfd8e8);box-shadow:0 3px 10px rgba(0,0,0,.6),inset 0 1px 1px #fff;
   border:0;cursor:pointer}
@@ -330,10 +306,29 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .card,.chip,.seg button,.btn.soft,.btn.ghost,.link-row,.copy,.iconbtn,.input,.tile,.dock-bg,.switch{border:0}
 .seg button.active{border:0}
 .switch-row{border-top:0}
+
+/* --- общая стеклянная подложка главного экрана --- */
+.hero{border-radius:28px;padding:18px 14px 16px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%,rgba(255,255,255,.04));
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+/* пульс вокруг самолётика при переключении */
+.orb::before{content:"";position:absolute;inset:-8px;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(59,130,246,.5) 0%,rgba(59,130,246,0) 70%)}
+.orb.pulse::before{animation:orbPulse .85s cubic-bezier(.2,.8,.3,1)}
+@keyframes orbPulse{0%{opacity:.9;transform:scale(.86)}100%{opacity:0;transform:scale(1.3)}}
+/* буквы статуса */
+#heroTitle span{display:inline-block;animation:titleIn .5s cubic-bezier(.22,1,.3,1) both}
+@keyframes titleIn{0%{opacity:0;transform:translateY(9px);filter:blur(6px)}
+  100%{opacity:1;transform:none;filter:blur(0)}}
+
+.about-block{margin-top:20px;text-align:left}
+.about-block h2{font-size:16px;font-weight:700;margin-bottom:8px}
+.about-block p{font-size:13.5px;line-height:1.6;color:#aebbd4;margin-top:4px}
 </style>
 </head>
 <body>
-<div class="bg"><span class="glow g1"></span><span class="glow g2"></span></div>
+<div class="bg"></div>
 <canvas id="snow"></canvas>
 
 <div class="app">
@@ -364,20 +359,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
         </div>
 
         <button class="btn ghost" id="btnTest">Проверить соединение</button>
-      </div>
 
-      <div class="card about-card">
-        <h2>Как пользоваться</h2>
-        <p>1. Нажмите на самолётик — прокси запустится.</p>
-        <p>2. Нажмите «Подключить в Telegram».</p>
-        <details class="spoiler">
-          <summary>Проблемы с подключением?</summary>
-          <ul>
-            <li>Порт 1445 по умолчанию — 1443 часто занят другим приложением.</li>
-            <li>Разрешите работу в фоне, иначе система остановит сервис.</li>
-            <li>Причину ошибки покажет вкладка «Логи».</li>
-          </ul>
-        </details>
+        <div class="about-block">
+          <h2>Как пользоваться</h2>
+          <p>1. Нажмите на самолётик — прокси запустится.</p>
+          <p>2. Нажмите «Подключить в Telegram».</p>
+          <details class="spoiler">
+            <summary>Проблемы с подключением?</summary>
+            <ul>
+              <li>Порт 1445 по умолчанию — 1443 часто занят другим приложением.</li>
+              <li>Разрешите работу в фоне, иначе система остановит сервис.</li>
+              <li>Причину ошибки покажет вкладка «Логи».</li>
+            </ul>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -491,6 +486,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
           <div class="tile"><div class="k">Ядро</div><div class="v">Python 3.11</div></div>
           <div class="tile"><div class="k">ABI</div><div class="v">arm64 · armv7 · x86</div></div>
         </div>
+        <div class="card-head" style="margin-top:18px">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></div>
+          <h2>Обновления</h2>
+          <div class="spacer"></div>
+          <span class="badge-soft" id="updateBadge">—</span>
+        </div>
+        <p class="about" id="updateText">Проверяем наличие обновлений…</p>
+        <button class="btn ghost" id="btnCheckUpdate" style="margin-top:10px">Проверить обновления</button>
+        <button class="btn soft" id="btnInstallUpdate" style="margin-top:10px;display:none">Скачать и установить</button>
+
         <button class="btn ghost" id="btnGithub" style="margin-top:14px">Исходники на GitHub</button>
         <button class="btn soft" id="btnStar" style="margin-top:10px">
           <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -552,6 +557,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     btnTest:$('btnTest'),
     btnCopyLogs:$('btnCopyLogs'), btnClearLogs:$('btnClearLogs'),
     btnGithub:$('btnGithub'), btnTgChannel:$('btnTgChannel'), btnStar:$('btnStar'), infoVersion:$('infoVersion'),
+    updateBadge:$('updateBadge'), updateText:$('updateText'), btnCheckUpdate:$('btnCheckUpdate'),
+    btnInstallUpdate:$('btnInstallUpdate'),
     dock:$('dock'), dockHandle:$('dockHandle'), toast:$('toast')
   };
 
@@ -599,7 +606,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   /* --- конфетти при включении --- */
   function burst(){
     var rect = els.toggleBtn.getBoundingClientRect();
-    var colors = ['#8b5cf6','#8b5cf6','#a78bfa','#c4b5fd','#c4b5fd'];
+    var colors = ['#3b82f6','#3b82f6','#60a5fa','#93c5fd','#93c5fd'];
     for (var i = 0; i < 16; i++) {
       var p = document.createElement('span');
       p.className = 'confetti';
@@ -679,6 +686,25 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       : 'tg://proxy?…';
   }
 
+  function setHeroTitle(text){
+    if (els.heroTitle.dataset.text === text) return;
+    els.heroTitle.dataset.text = text;
+    els.heroTitle.textContent = '';
+    for (var i = 0; i < text.length; i++) {
+      var span = document.createElement('span');
+      span.textContent = text[i] === ' ' ? '\u00a0' : text[i];
+      span.style.animationDelay = (i * 18) + 'ms';
+      els.heroTitle.appendChild(span);
+    }
+  }
+
+  function pulseOrb(){
+    els.orb.classList.remove('pulse');
+    void els.orb.offsetWidth;
+    els.orb.classList.add('pulse');
+    setTimeout(function(){ els.orb.classList.remove('pulse'); }, 900);
+  }
+
   function render(){
     var running = !!state.running;
     var error = state.error || '';
@@ -711,7 +737,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       els.heroHint.textContent = 'смотрите логи';
     }
 
-    els.heroTitle.textContent = title;
+    setHeroTitle(title);
     els.heroSub.textContent = sub;
   }
 
@@ -745,6 +771,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   }
 
   function toggleProxy(){
+    pulseOrb();
     if (state.running) {
       call('stopProxy');
       toast('Останавливаю прокси…');
@@ -804,6 +831,68 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     });
   }
 
+  var updateApkUrl = '';
+  var updatePoll = null;
+  var updateNotified = false;
+
+  function renderUpdate(payload){
+    if (!payload) return;
+    var cur = payload.current || '—';
+    if (els.updateBadge) els.updateBadge.textContent = 'v' + cur;
+    if (payload.error) {
+      els.updateText.textContent = 'Не удалось проверить: ' + payload.error;
+      if (els.btnInstallUpdate) els.btnInstallUpdate.style.display = 'none';
+      return;
+    }
+    if (payload.hasUpdate) {
+      updateApkUrl = payload.apk || '';
+      els.updateText.textContent = 'Доступна версия ' + payload.latest + '. Нажмите «Скачать и установить».';
+      if (els.btnInstallUpdate) els.btnInstallUpdate.style.display = '';
+      if (!updateNotified) {
+        updateNotified = true;
+        toast('Доступна новая версия ' + payload.latest);
+      }
+    } else {
+      els.updateText.textContent = 'У вас последняя версия (v' + cur + ').';
+      if (els.btnInstallUpdate) els.btnInstallUpdate.style.display = 'none';
+    }
+  }
+
+  function checkUpdates(){
+    var raw = call('checkUpdate');
+    if (!raw) { renderUpdate({error: 'мост недоступен'}); return; }
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { renderUpdate({error: 'неверный ответ'}); return; }
+    renderUpdate(data);
+  }
+
+  function pollUpdate(){
+    var raw = call('getUpdateState');
+    if (!raw) return;
+    var st;
+    try { st = JSON.parse(raw); } catch (e) { return; }
+    if (st.state === 'downloading') {
+      els.updateText.textContent = 'Скачивание: ' + (st.progress || 0) + '%';
+    } else if (st.state === 'ready') {
+      clearInterval(updatePoll);
+      updatePoll = null;
+      els.updateText.textContent = 'Загрузка завершена, открываю установщик…';
+      var res = call('installUpdate');
+      if (res === 'need_permission') {
+        els.updateText.textContent = 'Разрешите установку из этого источника и нажмите снова.';
+        els.btnInstallUpdate.textContent = 'Установить';
+      } else if (res) {
+        els.updateText.textContent = 'Ошибка установки: ' + res;
+      }
+      if (els.btnInstallUpdate) els.btnInstallUpdate.style.display = '';
+    } else if (st.state === 'error') {
+      clearInterval(updatePoll);
+      updatePoll = null;
+      els.updateText.textContent = 'Ошибка загрузки: ' + (st.error || '');
+      if (els.btnInstallUpdate) els.btnInstallUpdate.style.display = '';
+    }
+  }
+
   function tick(){
     var s = parse(call('getState'), null);
     if (s) {
@@ -851,8 +940,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   }
 
   function snowSpawn(){
-    var count = Math.round((snowW * snowH) / 22000);
-    count = Math.max(24, Math.min(count, 70));
+    var count = Math.round((snowW * snowH) / 34000);
+    count = Math.max(14, Math.min(count, 38));
     snowFlakes = [];
     for (var i = 0; i < count; i++) {
       snowFlakes.push({
@@ -866,8 +955,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     }
   }
 
-  function snowFrame(){
+  var snowLast = 0;
+  function snowFrame(ts){
     if (!snowOn || !snowCtx) { snowRaf = null; return; }
+    ts = ts || performance.now();
+    if (ts - snowLast < 33) { snowRaf = requestAnimationFrame(snowFrame); return; }
+    snowLast = ts;
     snowCtx.clearRect(0, 0, snowW, snowH);
     for (var i = 0; i < snowFlakes.length; i++) {
       var f = snowFlakes[i];
@@ -1020,6 +1113,28 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   els.btnClearLogs.addEventListener('click', function(){ call('clearLogs'); lines = []; renderLogs(); toast('Лог очищен'); });
   els.btnGithub.addEventListener('click', function(){ call('openUrl', 'https://github.com/Flowseal/tg-ws-proxy'); });
   els.btnStar.addEventListener('click', function(){ call('openUrl', 'https://github.com/EXESTOR/TgWsProxy19'); });
+
+  els.btnCheckUpdate.addEventListener('click', function(){
+    els.updateText.textContent = 'Проверяю…';
+    setTimeout(checkUpdates, 50);
+  });
+
+  els.btnInstallUpdate.addEventListener('click', function(){
+    if (updateApkUrl) {
+      call('startUpdateDownload', updateApkUrl);
+      els.updateText.textContent = 'Скачивание…';
+      if (!updatePoll) updatePoll = setInterval(pollUpdate, 700);
+    } else {
+      var res = call('installUpdate');
+      if (res === 'need_permission') {
+        els.updateText.textContent = 'Разрешите установку из этого источника и нажмите снова.';
+      } else if (res) {
+        els.updateText.textContent = 'Ошибка: ' + res;
+      }
+    }
+  });
+
+  setTimeout(checkUpdates, 2500);
   els.btnTgChannel.addEventListener('click', function(){ call('openUrl', 'https://t.me/EXESTOR'); });
 
   els.dcSeg.querySelectorAll('button').forEach(function(btn){

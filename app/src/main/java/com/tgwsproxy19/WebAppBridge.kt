@@ -109,6 +109,20 @@ class WebAppBridge(
     }
 
     @JavascriptInterface
+    fun checkUpdate(): String = Updater.check(activity)
+
+    @JavascriptInterface
+    fun startUpdateDownload(url: String) {
+        Updater.startDownload(activity, url)
+    }
+
+    @JavascriptInterface
+    fun getUpdateState(): String = Updater.stateJson()
+
+    @JavascriptInterface
+    fun installUpdate(): String = Updater.install(activity)
+
+    @JavascriptInterface
     fun getStats(): String = PyBridge.stats()
 
     /** Пробует TCP-коннект к локальному прокси. "" — порт отвечает. */
