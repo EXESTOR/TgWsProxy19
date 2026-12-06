@@ -17,7 +17,7 @@
 > ### 📥 [Скачать последнюю версию APK](https://github.com/EXESTOR/TgWsProxy19/releases/latest)
 >
 > **Один универсальный APK** — `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`.
-> Android 8.0+ · Python 3.11 внутри · ~65 МБ
+> Android 7.0+ · Python 3.11 внутри · ~65 МБ
 
 ---
 
@@ -86,7 +86,7 @@ Telegram → MTProto-прокси (127.0.0.1:1443) → WebSocket (TLS) → DC Te
 |---|---|---|---|
 | `TgWsProxy19-1.3-release.apk` | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | 3.11 | всем: и новые, и старые телефоны |
 
-> Один APK на все устройства. Требуется Android 8.0 (API 26) и выше.
+> Один APK на все устройства. Требуется Android 7.0 (API 24) и выше.
 
 ## Подключение в Telegram
 
