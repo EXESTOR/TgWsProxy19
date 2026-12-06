@@ -84,7 +84,7 @@ Telegram → MTProto-прокси (127.0.0.1:1443) → WebSocket (TLS) → DC Te
 
 | Файл | Архитектуры | Python | Кому |
 |---|---|---|---|
-| `TgWsProxy19-1.3-release.apk` | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | 3.11 | всем: и новые, и старые телефоны |
+| `TgWsProxy19-1.4-release.apk` | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | 3.11 | всем: и новые, и старые телефоны |
 
 > Один APK на все устройства. Требуется Android 7.0 (API 24) и выше.
 
